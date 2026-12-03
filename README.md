@@ -39,3 +39,9 @@ Omit `run` to create or reuse a durable deployment and receive its one-time cred
 Omit `deployment-id` only when creating the deployment for the first time. Persist the resulting non-secret `deployment-id` output before the next run. A reused deployment does not reissue its one-time runtime credential, so the deployment command must reuse the credential already stored by the target platform when `created` is `false`.
 
 The deployment API key is sent only to the configured Agent Security origin. The action never outputs secret contents, never creates a replacement deployment for a run, and never implicitly revokes a deployment. Use `ory-agent deployment revoke` only when retiring the registered agent and its package.
+
+## Rotating a runtime credential
+
+Agent Security never reissues the runtime credential of an existing deployment. To replace a credential, for example before it expires, run `ory-agent deployment rotate` with the same manifest, state file and credential file used by `deployment run`. It creates a replacement deployment from the manifest, moves the new credential and state into place, and then revokes the previous deployment, so the deployment ID changes. Pass `--keep-previous` to revoke the previous deployment yourself after rolling out the new credential. Rotation supports only `talos_api_key` deployments, and an interrupted rotation resumes when you run it again.
+
+`ory-agent deployment list` prints the deployments the authenticated credential manages, newest first. Filter it with `--name-prefix` and `--status` (comma-separated, for example `ready,active`).
