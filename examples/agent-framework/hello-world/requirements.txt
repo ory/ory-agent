@@ -5,3 +5,7 @@ azure-identity==1.26.0
 microsoft-agents-authentication-msal==1.8.0
 microsoft-agents-hosting-aiohttp==1.8.0
 ory-argus==1.4.8
+# OpenTelemetry 1.46.0 changed get_logger(), and agent-framework-core 1.22.0 fails to import with it.
+opentelemetry-api==1.45.3
+opentelemetry-sdk==1.45.3
+opentelemetry-semantic-conventions==0.66b3
